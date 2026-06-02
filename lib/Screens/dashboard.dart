@@ -1,31 +1,39 @@
 import 'package:assignment/Screens/login.dart';
+import 'package:assignment/Screens/courses_screen.dart';
 import 'package:flutter/material.dart';
 
 class DashboardScreen extends StatelessWidget {
-  final subjects = ["Mobile App Development", "Software Re-engineering", "MIS"];
+  DashboardScreen({super.key});
+
+  final List<String> subjects = [
+    "Mobile App Development",
+    "Software Re-engineering",
+    "MIS",
+    "Courses API",
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFF0F172A),
+      backgroundColor: const Color(0xFF0F172A),
       appBar: AppBar(
-        title: Text("Dashboard"),
+        title: const Text("Dashboard"),
         centerTitle: true,
-        backgroundColor: Color(0xFF1E293B),
+        backgroundColor: const Color(0xFF1E293B),
         foregroundColor: Colors.white,
       ),
       body: Padding(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             // PROFILE CARD
             Container(
-              padding: EdgeInsets.all(20),
+              padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Color(0xFF1E293B),
+                color: const Color(0xFF1E293B),
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: Column(
+              child: const Column(
                 children: [
                   CircleAvatar(
                     radius: 40,
@@ -45,7 +53,7 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
 
             // SUBJECT LIST
             Expanded(
@@ -53,28 +61,37 @@ class DashboardScreen extends StatelessWidget {
                 itemCount: subjects.length,
                 itemBuilder: (context, index) {
                   return Container(
-                    margin: EdgeInsets.only(bottom: 12),
+                    margin: const EdgeInsets.only(bottom: 12),
                     decoration: BoxDecoration(
-                      color: Color(0xFF1E293B),
+                      color: const Color(0xFF1E293B),
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: ListTile(
-                      leading: Icon(Icons.book, color: Colors.cyanAccent),
+                      leading: const Icon(Icons.book, color: Colors.cyanAccent),
                       title: Text(
                         subjects[index],
-                        style: TextStyle(color: Colors.white),
+                        style: const TextStyle(color: Colors.white),
                       ),
-                      trailing: Icon(
+                      trailing: const Icon(
                         Icons.arrow_forward_ios,
                         color: Colors.white54,
                         size: 16,
                       ),
                       onTap: () {
-                        Navigator.pushNamed(
-                          context,
-                          '/detail',
-                          arguments: subjects[index],
-                        );
+                        if (subjects[index] == "Courses API") {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => CoursesScreen(),
+                            ),
+                          );
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text("${subjects[index]} selected"),
+                            ),
+                          );
+                        }
                       },
                     ),
                   );
@@ -93,7 +110,7 @@ class DashboardScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(15),
                   ),
                 ),
-                child: Text(
+                child: const Text(
                   "LOGOUT",
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
