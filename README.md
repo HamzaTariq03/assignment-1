@@ -10,7 +10,69 @@
 | **Course Code** | SE-4308-CS-252-BS-SE-8A |
 | **University** | DHA Suffa University |
 | **Semester** | Spring 2026 |
-| **Due Date** | Tuesday, 12 May 2026 |
+| **Branch** | `feature/offline-cache-and-state-manangement` |
+
+---
+
+## Project Description
+
+A complete multi-screen Flutter application featuring authentication, full CRUD API integration with JSONPlaceholder, **offline-first architecture** using SQLite local caching, Provider state management, and the Repository pattern.
+
+---
+
+## Tools & Packages Used
+
+| Package | Purpose |
+|---------|---------|
+| `http` | REST API calls |
+| `provider` | State management |
+| `sqflite` | Local SQLite database (offline storage) |
+| `path` | Database file path handling |
+
+---
+
+## Architecture
+- **Service Layer** (`course_service.dart`): Only handles HTTP requests to JSONPlaceholder. No business logic.
+- **Local DB Layer** (`db_helper.dart`): SQLite operations (insert, read, update, delete) for offline caching.
+- **Repository Layer** (`course_repository.dart`): Single source of truth. Checks internet connectivity — if online, fetches from API and caches to SQLite; if offline, reads from local SQLite.
+- **Provider Layer** (`course_provider.dart`): Manages UI state (loading, success, error, empty) and exposes data + actions to UI using `ChangeNotifier`.
+- **UI Layer** (`courses_screen.dart`): Uses `Consumer<CourseProvider>` to rebuild reactively. No direct API or DB calls.
+
+---
+
+## Offline & State Management Approach
+
+**Offline Support:**
+On every successful API fetch, course data is saved into a local SQLite database via `DBHelper`. When the app detects no internet connection (checked via `InternetAddress.lookup`), the Repository automatically falls back to reading from SQLite, so the app remains usable offline with the last synced data.
+
+**State Management (Provider):**
+`CourseProvider` extends `ChangeNotifier` and manages all UI-relevant state (`loading`, `success`, `error`, `empty`) in one place, replacing manual `setState`. The UI listens via `Consumer<CourseProvider>` and rebuilds only when state changes — keeping UI and business logic fully separated.
+
+**Optimistic UI Updates:**
+On Update and Delete actions, the UI updates immediately (item removed/edited instantly) before the API call completes. If the API call fails, the change is rolled back automatically and an error message is shown — keeping the app feeling fast and responsive.
+
+---
+
+## CRUD + Offline Behavior
+
+| Operation | Online | Offline |
+|-----------|--------|---------|
+| Read | Fetch from API, cache to SQLite | Load from SQLite cache |
+| Create | POST to API, save to SQLite | Blocked with error message |
+| Update | PUT to API, optimistic UI update, update SQLite | Blocked with error message |
+| Delete | DELETE to API, optimistic UI update, update SQLite | Blocked with error message |
+
+---
+
+## UX Improvements
+
+- ✅ Pull-to-refresh on course list
+- ✅ Search/filter courses by title
+- ✅ Empty state UI (no courses found)
+- ✅ Loading indicators
+- ✅ Optimistic updates with rollback on failure
+
+---
 
 ## Screenshots
 
@@ -23,13 +85,17 @@
 ### 3. Dashboard Screen
 ![Dashboard Screen](screenshots/dashboard.png)
 
-## Core Features Implemented
+---
 
-- Form Validation
-- Custom Validator Class
-- Enum Implementation
-- Controller Layer Architecture
-- Multi-screen Navigation
-- Password show/hide toggle
-- Remember Me functionality
+## Project Structure
+---
 
+## Getting Started
+
+```bash
+git clone https://github.com/HamzaTariq03/assignment-1.git
+cd assignment-1
+git checkout feature/offline-cache-and-state-manangement
+flutter pub get
+flutter run
+```
